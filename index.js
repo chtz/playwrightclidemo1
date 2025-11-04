@@ -26,14 +26,39 @@ async function main() {
     // Navigate to the web app
     await page.goto('https://devdroopbox.unliked.in');
 
-    // Wait for the email input to be present
+    // Wait for the login form to be present
     await page.waitForSelector('#email');
+    await page.waitForSelector('#password');
 
-    // Extract the placeholder attribute value
-    const placeholder = await page.getAttribute('#email', 'placeholder');
+    // Fill in the login form
+    await page.fill('#email', loginname);
+    await page.fill('#password', password);
 
-    // Output to stdout
-    console.log(placeholder);
+    // Click the login button and wait for navigation or error
+    await page.click('button:has-text("Login")');
+
+    // Wait for either navigation (success) or error message (failure)
+    // Timeout after 2 seconds
+    try {
+      await Promise.race([
+        page.waitForURL(/\/welcome/, { timeout: 2000 }),
+        page.waitForSelector('[role="alert"]:has-text("invalid email or password")', { timeout: 2000 })
+      ]);
+    } catch (error) {
+      // Timeout occurred - neither navigation nor error message appeared
+      console.log('login failed');
+      process.exit(0);
+    }
+
+    // Check if login was successful by checking the URL
+    if (page.url().includes('/welcome')) {
+      // Login successful - extract the first h2 element text
+      const h2Text = await page.locator('h2').first().textContent();
+      console.log(h2Text);
+    } else {
+      // Login failed - error message appeared
+      console.log('login failed');
+    }
 
   } catch (error) {
     console.error('Error:', error.message);
