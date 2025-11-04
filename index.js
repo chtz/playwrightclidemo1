@@ -46,7 +46,7 @@ async function main() {
       ]);
     } catch (error) {
       // Timeout occurred - neither navigation nor error message appeared
-      console.log('login failed');
+      console.log('login failed (timeout)');
       process.exit(0);
     }
 
