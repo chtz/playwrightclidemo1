@@ -1,0 +1,23 @@
+{
+  "name": "playwrightcli",
+  "version": "1.0.0",
+  "description": "A CLI tool to extract information from web apps using Playwright",
+  "main": "index.js",
+  "bin": {
+    "playwrightcli": "./index.js"
+  },
+  "scripts": {
+    "test": "node index.js"
+  },
+  "keywords": [
+    "playwright",
+    "cli",
+    "web-scraping"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "playwright": "^1.40.0"
+  }
+}
+
